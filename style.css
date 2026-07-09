@@ -1,0 +1,36 @@
+body{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    background-image: url("bgimg.png");
+    background-size: cover; 
+    background-attachment: fixed; 
+    overflow-x: hidden;
+}
+
+h1{
+    font-family: 'Inter', 'Roboto', sans-serif;
+    color: white;
+}
+
+canvas{
+    background-color: rgb(43, 41, 41);
+}
+
+button{
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+#reset{
+    display: none;
+}
+
+
+
+
