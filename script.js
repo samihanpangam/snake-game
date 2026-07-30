@@ -10,6 +10,7 @@ const headImg = new Image();
 headImg.src = 'head.png';
 let speed, score, snakeLoc, velocity, foodLoc, gameInterval;
 let headAngle = 90;
+let wait  = false;
 
 function init(){
     snakeLoc = [{ x: Math.floor(Math.random() * tilecount),
@@ -56,7 +57,7 @@ function draw(){
 };
 
 function gameLoop(){
-    console.log(snakeLoc)
+    
     const headLoc = {
         x: snakeLoc[0].x + velocity.x,
         y: snakeLoc[0].y + velocity.y
@@ -65,7 +66,11 @@ function gameLoop(){
     headLoc.x = (headLoc.x + tilecount)%tilecount;
     headLoc.y = (headLoc.y + tilecount)%tilecount;
 
+
     if (snakeLoc.some(segment => headLoc.x === segment.x && headLoc.y === segment.y)){
+        console.log(snakeLoc);
+        console.log(headLoc);
+        console.log("crashed");
         clearInterval(gameInterval);
         resetButton.style.display = "inline-block";
         return;
@@ -95,6 +100,7 @@ function drawRotatedImage(image, x, y, width, height, angle) {
 
 document.addEventListener("keydown", (e)=>{
     const validKeys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "w", "a", "s", "d"]
+    if(wait) return;
     if (validKeys.includes(e.key)){
         switch(e.key){
             case "ArrowUp":
@@ -126,10 +132,13 @@ document.addEventListener("keydown", (e)=>{
                 }
                 break;
         }
+        wait = true;
+        setTimeout(() => {wait = false;}, 100);
     }
 });
 
 resetButton.addEventListener("click", function(){
+    headAngle=90;
     ctx.fillStyle = 'black';
     ctx.fillRect(0,0, myCanvas.width, myCanvas.height);
     resetButton.style.display = "none";
